@@ -1,0 +1,1041 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Repeat Schedule Parser</title>
+
+<style>
+
+/* -----------------------------
+   GENERAL STYLING
+----------------------------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+
+    font-family: 'Segoe UI', Arial, sans-serif;
+
+    background: #f4f6fb;
+
+    color: #202c42;
+
+    min-height: 100vh;
+
+    padding: 35px 18px;
+
+}
+
+.container {
+
+    max-width: 850px;
+
+    margin: auto;
+
+}
+
+
+/* -----------------------------
+   HEADER
+----------------------------- */
+
+.header {
+
+    text-align: center;
+
+    margin-bottom: 30px;
+
+}
+
+.logo {
+
+    display: inline-block;
+
+    background: #e6edff;
+
+    color: #315cbd;
+
+    padding: 10px 17px;
+
+    border-radius: 30px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    margin-bottom: 15px;
+
+}
+
+.header h1 {
+
+    font-size: 34px;
+
+    color: #1d3158;
+
+    margin-bottom: 10px;
+
+}
+
+.header p {
+
+    color: #718096;
+
+    font-size: 15px;
+
+    line-height: 1.6;
+
+}
+
+
+/* -----------------------------
+   MAIN CARD
+----------------------------- */
+
+.card {
+
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 16px;
+
+    box-shadow: 0 8px 30px rgba(35, 50, 90, 0.07);
+
+    margin-bottom: 22px;
+
+}
+
+.card h2 {
+
+    font-size: 19px;
+
+    margin-bottom: 8px;
+
+    color: #263b60;
+
+}
+
+.description {
+
+    font-size: 13px;
+
+    color: #8994a8;
+
+    margin-bottom: 22px;
+
+}
+
+
+/* -----------------------------
+   INPUTS
+----------------------------- */
+
+label {
+
+    display: block;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    margin-bottom: 9px;
+
+    color: #364967;
+
+}
+
+textarea, input {
+
+    width: 100%;
+
+    padding: 14px;
+
+    border: 1px solid #dce2ed;
+
+    border-radius: 9px;
+
+    font-size: 14px;
+
+    outline: none;
+
+    background: #fcfdff;
+
+    color: #263b60;
+
+    font-family: inherit;
+
+}
+
+textarea {
+
+    min-height: 105px;
+
+    resize: vertical;
+
+    line-height: 1.5;
+
+}
+
+textarea:focus, input:focus {
+
+    border-color: #537ce0;
+
+    box-shadow: 0 0 0 3px rgba(83,124,224,0.1);
+
+}
+
+.input-group {
+
+    margin-bottom: 21px;
+
+}
+
+
+/* -----------------------------
+   EXAMPLES
+----------------------------- */
+
+.examples {
+
+    margin-top: 12px;
+
+}
+
+.examples p {
+
+    font-size: 12px;
+
+    color: #8994a8;
+
+    margin-bottom: 9px;
+
+}
+
+.example-btn {
+
+    display: inline-block;
+
+    padding: 7px 11px;
+
+    border: 1px solid #dce4f2;
+
+    border-radius: 20px;
+
+    color: #4565a5;
+
+    font-size: 12px;
+
+    margin: 3px 3px 3px 0;
+
+    cursor: pointer;
+
+    background: #f7f9ff;
+
+}
+
+.example-btn:hover {
+
+    background: #e9efff;
+
+}
+
+
+/* -----------------------------
+   BUTTONS
+----------------------------- */
+
+.buttons {
+
+    display: flex;
+
+    gap: 12px;
+
+    margin-top: 25px;
+
+}
+
+button {
+
+    font-family: inherit;
+
+}
+
+.generate-btn {
+
+    flex: 1;
+
+    padding: 14px;
+
+    background: #315cbd;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 9px;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+}
+
+.generate-btn:hover {
+
+    background: #244b9e;
+
+}
+
+.generate-btn:disabled {
+
+    opacity: 0.6;
+
+    cursor: wait;
+
+}
+
+.clear-btn {
+
+    padding: 14px 20px;
+
+    border: 1px solid #dce2ed;
+
+    background: white;
+
+    color: #53647e;
+
+    border-radius: 9px;
+
+    cursor: pointer;
+
+}
+
+
+/* -----------------------------
+   RESULTS
+----------------------------- */
+
+#output {
+
+    display: none;
+
+}
+
+.result-card {
+
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 14px;
+
+    box-shadow: 0 8px 30px rgba(35,50,90,0.06);
+
+    margin-bottom: 20px;
+
+}
+
+.result-heading {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 20px;
+
+}
+
+.result-heading h2 {
+
+    color: #263b60;
+
+    font-size: 19px;
+
+}
+
+.status {
+
+    color: #16845c;
+
+    background: #e5f7ef;
+
+    padding: 6px 11px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+}
+
+
+/* -----------------------------
+   UNDERSTOOD SCHEDULE
+----------------------------- */
+
+#understood {
+
+    background: #f5f7fc;
+
+    border-radius: 9px;
+
+    padding: 15px;
+
+    font-size: 13px;
+
+    line-height: 1.8;
+
+    white-space: pre-wrap;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* -----------------------------
+   DATE LIST
+----------------------------- */
+
+.date-item {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 14px;
+
+    border: 1px solid #edf0f6;
+
+    border-radius: 10px;
+
+    margin-bottom: 10px;
+
+    background: #fbfcff;
+
+}
+
+.date-number {
+
+    width: 34px;
+
+    height: 34px;
+
+    border-radius: 9px;
+
+    background: #e8eeff;
+
+    color: #315cbd;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-weight: 700;
+
+    flex-shrink: 0;
+
+}
+
+.date-text {
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    color: #344968;
+
+}
+
+
+/* -----------------------------
+   WARNINGS AND ERRORS
+----------------------------- */
+
+.warning-box {
+
+    padding: 14px;
+
+    border-radius: 9px;
+
+    background: #fff8e8;
+
+    color: #956400;
+
+    font-size: 13px;
+
+    margin-top: 15px;
+
+}
+
+.error-box {
+
+    display: none;
+
+    padding: 14px;
+
+    background: #fff0f0;
+
+    color: #c03939;
+
+    border-radius: 9px;
+
+    font-size: 14px;
+
+    margin-top: 18px;
+
+}
+
+.success-message {
+
+    color: #16845c;
+
+    font-size: 13px;
+
+    margin-top: 15px;
+
+}
+
+
+/* -----------------------------
+   FOOTER
+----------------------------- */
+
+.footer {
+
+    text-align: center;
+
+    color: #98a2b3;
+
+    font-size: 12px;
+
+    margin-top: 25px;
+
+}
+
+
+/* -----------------------------
+   MOBILE RESPONSIVENESS
+----------------------------- */
+
+@media(max-width: 600px) {
+
+    .header h1 {
+        font-size: 27px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .buttons {
+        flex-direction: column;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <div class="logo">
+            SMART SCHEDULING TOOL
+        </div>
+
+        <h1>Repeat Schedule Parser</h1>
+
+        <p>
+            Convert everyday language into an organized
+            schedule of upcoming dates.
+        </p>
+
+    </div>
+
+
+
+    <!-- INPUT CARD -->
+
+    <div class="card">
+
+        <h2>Create Your Schedule</h2>
+
+        <p class="description">
+            Describe your repeating schedule in simple English.
+        </p>
+
+
+        <div class="input-group">
+
+            <label for="schedule">
+                Enter your schedule
+            </label>
+
+            <textarea
+                id="schedule"
+                placeholder="Example: Every Monday and Thursday at 6pm until 30 January 2027"
+            ></textarea>
+
+
+            <div class="examples">
+
+                <p>Try an example:</p>
+
+                <button class="example-btn"
+                    onclick="setExample('Every Monday at 6pm')">
+                    Every Monday
+                </button>
+
+                <button class="example-btn"
+                    onclick="setExample('Every other Friday at 7:30 pm')">
+                    Every other Friday
+                </button>
+
+                <button class="example-btn"
+                    onclick="setExample('Every day at 9am')">
+                    Every day
+                </button>
+
+                <button class="example-btn"
+                    onclick="setExample('On the 1st and 15th of every month at 10am')">
+                    Monthly schedule
+                </button>
+
+                <button class="example-btn"
+                    onclick="setExample('Every weekday at 8am for 2 weeks')">
+                    Weekdays
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="input-group">
+
+            <label for="count">
+                Number of upcoming occurrences
+            </label>
+
+            <input
+                type="number"
+                id="count"
+                value="5"
+                min="1"
+                max="100"
+            >
+
+        </div>
+
+
+
+        <div class="buttons">
+
+            <button
+                class="generate-btn"
+                id="generateButton"
+                onclick="generateSchedule()">
+
+                Generate Schedule
+
+            </button>
+
+
+            <button
+                class="clear-btn"
+                onclick="clearForm()">
+
+                Clear
+
+            </button>
+
+        </div>
+
+
+        <div id="error" class="error-box"></div>
+
+    </div>
+
+
+
+    <!-- OUTPUT SECTION -->
+
+    <div id="output">
+
+
+        <!-- UNDERSTANDING -->
+
+        <div class="result-card">
+
+            <div class="result-heading">
+
+                <h2>Interpreted Schedule</h2>
+
+                <span class="status">
+                    Understood
+                </span>
+
+            </div>
+
+            <pre id="understood"></pre>
+
+        </div>
+
+
+
+        <!-- GENERATED DATES -->
+
+        <div class="result-card">
+
+            <div class="result-heading">
+
+                <h2>Upcoming Occurrences</h2>
+
+                <span class="status">
+                    Generated
+                </span>
+
+            </div>
+
+            <div id="results"></div>
+
+            <p id="message" class="success-message"></p>
+
+        </div>
+
+
+
+        <!-- WARNINGS -->
+
+        <div id="warningSection" class="result-card">
+
+            <h2>Warnings</h2>
+
+            <div id="warnings"></div>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+
+        Repeat Schedule Parser | Smart Scheduling Tool
+
+    </div>
+
+
+</div>
+
+
+
+<script>
+
+
+// ---------------------------------------
+// FILL EXAMPLE
+// ---------------------------------------
+
+function setExample(value) {
+
+    document.getElementById("schedule").value = value;
+
+}
+
+
+
+// ---------------------------------------
+// CLEAR FORM
+// ---------------------------------------
+
+function clearForm() {
+
+    document.getElementById("schedule").value = "";
+
+    document.getElementById("count").value = 5;
+
+    document.getElementById("output").style.display = "none";
+
+    document.getElementById("error").style.display = "none";
+
+    document.getElementById("results").innerHTML = "";
+
+}
+
+
+
+// ---------------------------------------
+// GENERATE SCHEDULE
+// ---------------------------------------
+
+async function generateSchedule() {
+
+    const text =
+        document.getElementById("schedule").value.trim();
+
+    const n =
+        Number(document.getElementById("count").value);
+
+    const button =
+        document.getElementById("generateButton");
+
+    const error =
+        document.getElementById("error");
+
+
+    // Validate input
+
+    error.style.display = "none";
+
+    document.getElementById("output").style.display = "none";
+
+
+    if (!text) {
+
+        showError("Please enter a schedule.");
+
+        return;
+
+    }
+
+
+    if (!Number.isInteger(n) || n < 1 || n > 100) {
+
+        showError("Enter a number between 1 and 100.");
+
+        return;
+
+    }
+
+
+    button.disabled = true;
+
+    button.innerText = "Generating...";
+
+
+    try {
+
+
+        // Send request to Flask backend
+
+        const response = await fetch("/api/parse", {
+
+            method: "POST",
+
+            headers: {
+
+                "Content-Type": "application/json"
+
+            },
+
+            body: JSON.stringify({
+
+                text: text,
+
+                n: n
+
+            })
+
+        });
+
+
+
+        // Receive JSON response
+
+        const data = await response.json();
+
+
+
+        // Handle errors
+
+        if (!response.ok || !data.ok) {
+
+            throw new Error(data.message || "Unable to generate schedule.");
+
+        }
+
+
+
+        // Display interpreted schedule
+
+        document.getElementById("understood").innerText =
+
+            JSON.stringify(data.understood, null, 2);
+
+
+
+        // Display generated dates
+
+        const results = document.getElementById("results");
+
+        results.innerHTML = "";
+
+
+        if (data.dates.length === 0) {
+
+            results.innerText = "No upcoming occurrences found.";
+
+        }
+
+
+        data.dates.forEach((date, index) => {
+
+
+            const item = document.createElement("div");
+
+            item.className = "date-item";
+
+
+            const number = document.createElement("div");
+
+            number.className = "date-number";
+
+            number.innerText = index + 1;
+
+
+            const dateText = document.createElement("div");
+
+            dateText.className = "date-text";
+
+            dateText.innerText = date;
+
+
+            item.appendChild(number);
+
+            item.appendChild(dateText);
+
+
+            results.appendChild(item);
+
+        });
+
+
+
+        // Display warnings
+
+        const warningSection =
+            document.getElementById("warningSection");
+
+        const warnings =
+            document.getElementById("warnings");
+
+
+        warnings.innerHTML = "";
+
+
+        if (data.warnings && data.warnings.length > 0) {
+
+            data.warnings.forEach(warning => {
+
+                const div = document.createElement("div");
+
+                div.className = "warning-box";
+
+                div.innerText = warning;
+
+                warnings.appendChild(div);
+
+            });
+
+            warningSection.style.display = "block";
+
+        }
+
+        else {
+
+            warnings.innerText = "No warnings.";
+
+        }
+
+
+
+        // Display message
+
+        document.getElementById("message").innerText =
+
+            data.message;
+
+
+
+        // Show output
+
+        document.getElementById("output").style.display = "block";
+
+
+
+    }
+
+    catch (err) {
+
+        showError(err.message);
+
+    }
+
+    finally {
+
+        button.disabled = false;
+
+        button.innerText = "Generate Schedule";
+
+    }
+
+}
+
+
+
+// ---------------------------------------
+// SHOW ERROR
+// ---------------------------------------
+
+function showError(message) {
+
+    const error = document.getElementById("error");
+
+    error.innerText = message;
+
+    error.style.display = "block";
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>
